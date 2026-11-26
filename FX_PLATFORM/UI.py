@@ -26,6 +26,8 @@ for p in [str(base_dir), str(root_dir)]:
 
 from PYTHON_SDK.GentoRobot import GentoRobot, RobotDataManager, HandDataManager, ArmsSynchronousPlanningParams, error_dict, FXObjType, FXLogMask, FXObjMask, FXRefOriType, robot_type_map, state_map, FXHandType,FXHandAction,FXHandState, FX_InvKineSolverParams, ToolDynTaskStatus, LoadDynamicPara, FXUserFbkType
 
+SN_SET_PASSWORD = "TJSN666"
+
 _matplotlib_error = None
 try:
     import matplotlib
@@ -7996,6 +7998,15 @@ class App:
                 return
             if len(sn_str) > 29:
                 messagebox.showerror("Error", "Serial number must be at most 29 characters!")
+                return
+            pwd = simpledialog.askstring(
+                "Password Required",
+                "Enter the password to change the robot serial number:",
+                show="*", parent=config_ip_window)
+            if pwd is None:  # dialog cancelled
+                return
+            if pwd != SN_SET_PASSWORD:
+                messagebox.showerror("Error", "Incorrect password. Serial number change denied.")
                 return
             if not messagebox.askyesno("Confirm", f"Set robot SN to '{sn_str}'?"):
                 return
